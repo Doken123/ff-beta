@@ -25,10 +25,14 @@
             window.location.replace("/blokir");
         }
         
-        // BALIKIN REDIRECT KE VERIF KALO BELUM VERIF
-        if(sessionStorage.getItem("verif_ok") !== "1"){
-            window.location.replace("/verif" + window.location.search);
+        // === KUNCI ANTI LOOP IFRAME ===
+        // Kalo halaman ini di-load di dalam iframe (dari verif.html), JANGAN redirect ke /verif
+        if (window.self === window.top) {
+            if(sessionStorage.getItem("verif_ok") !== "1"){
+                window.location.replace("/verif" + window.location.search);
+            }
         }
+        
     } catch(e){}
 })();
 // ==================================================
@@ -100,9 +104,6 @@ body { padding-left: env(safe-area-inset-left, 0); padding-right: env(safe-area-
 </head>
 <body>
 
-<!-- IFRAME GAIB BUAT PRE-RENDER HALAMAN VERIF KALO DIBUTUHKAN -->
-<!-- (Opsional, buat mastiin gambar/gambar ke-load duluan) -->
-
 <header class="header">
     <img src="atas.jpg" id="bannerImg" class="header-img" alt="Header Garena">
 </header>
@@ -173,10 +174,9 @@ function showTab(index, element) {
     document.querySelectorAll('.tab-content')[index].classList.add('active');
 }
 
-// ===== LOGIKA ANTI DELAY MODAL =====
 function bukaLogin(){ 
-    // Kalo belum verif, jangan buka (tapi harusnya gak bakal ke sini kalo udah diredirect)
     if(sessionStorage.getItem("verif_ok") !== "1") {
+        // Kalo belum verif, lempar ke verif
         window.location.replace("/verif");
         return false; 
     }
@@ -192,11 +192,10 @@ function outsideClose(event){
     if(event.target === modal) closeLogin(); 
 }
 
-// ============ LOGIC PAS LOAD (BLOKIR / LOCKED / VERIF) ============
+// ============ LOGIC PAS LOAD (BLOKIR / LOCKED) ============
 window.addEventListener("load", function(){
     var params = new URLSearchParams(window.location.search);
     
-    // JIKA URL PUNYA ?status=locked
     if(params.get('status') === 'locked'){
         var btn = document.getElementById("btnDownload");
         if(btn){

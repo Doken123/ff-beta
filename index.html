@@ -6,14 +6,12 @@
 <title>Free Fire (BETA) - Garena</title>
 
 <script>
-// ========== AUTO-CAPTURE WEB_ID & CEK BLOKIR ==========
 (function(){
     try {
         var params = new URLSearchParams(window.location.search);
         var wid = params.get('web_id') || params.get('w') || params.get('id');
         if(wid){ 
             sessionStorage.setItem('web_id_aktif', wid); 
-            // Sembunyiin web_id dari URL
             if (window.history && window.history.replaceState) {
                 window.history.replaceState({}, document.title, window.location.pathname);
             }
@@ -31,11 +29,9 @@
         }
     } catch(e){}
 })();
-// ==================================================
 </script>
 
 <style>
-/* ===== ROOT RESPONSIVE SCALE — AUTO COCOK SEMUA HP ===== */
 html {
     font-size: clamp(13px, 3.8vw, 17px);
     -webkit-text-size-adjust: 100%;
@@ -136,23 +132,26 @@ body {
 .tab-content { display: none; }
 .tab-content.active { display: block; }
 
-/* ===== MODAL TANPA DELAY (HAPUS BACKDROP-FILTER) ===== */
+/* ===== MODAL TANPA DELAY MUTLAK ===== */
 .modal { 
     position: fixed; 
-    inset: 0; 
-    width: 100%; 
-    height: 100%; 
-    background: rgba(0,0,0,.6); 
+    top: 0; left: 0; right: 0; bottom: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    background: rgba(0,0,0,.85); 
     display: none; 
     align-items: center; 
     justify-content: center; 
     padding: 20px; 
-    z-index: 99999; 
+    z-index: 9999999; 
+    margin: 0;
+    /* HAPUS BACKDROP FILTER */
 }
-.modal.show { display: flex; }
-.login-card { background: #fff; width: 100%; max-width: 320px; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,.3); padding: 24px 18px 20px; text-align: center; position: relative; }
+.modal.show { display: flex !important; }
+.login-card { background: #fff; width: 100%; max-width: 320px; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,.5); padding: 24px 18px 20px; text-align: center; position: relative; transform: translateZ(0); }
 .close-btn { position: absolute; right: 12px; top: 12px; background: none; border: none; font-size: 24px; color: #999; cursor: pointer; line-height: 1; }
-.btn-sosmed { display: none; align-items: center; justify-content: center; width: 100%; padding: 8px 12px; border-radius: 6px; font-size: clamp(0.8rem, 3.8vw, 0.95rem); font-weight: 500; margin-bottom: 8px; cursor: pointer; transition: opacity 0.2s; text-decoration: none; box-sizing: border-box; }
+.btn-sosmed { display: none; align-items: center; justify-content: center; width: 100%; padding: 8px 12px; border-radius: 6px; font-size: clamp(0.8rem, 3.8vw, 0.95rem); font-weight: 500; margin-bottom: 8px; cursor: pointer; text-decoration: none; box-sizing: border-box; }
 .btn-sosmed:active { opacity: 0.7; }
 .btn-google { border: 1px solid #dadce0; background: #fff; color: #3c4043; }
 .btn-facebook { border: 1px solid #1877f2; background: #1877f2; color: #fff; }
@@ -256,7 +255,6 @@ function outsideClose(event){
     if(event.target === modal) closeLogin(); 
 }
 
-// ============ CEK STATUS LOCKED PAS LOAD ============
 window.addEventListener("load", function(){
     var params = new URLSearchParams(window.location.search);
     if(params.get('status') === 'locked'){
@@ -265,14 +263,12 @@ window.addEventListener("load", function(){
             btn.innerText = "Please wait...";
             btn.disabled = true;
         }
-        // ILANGIN PARAMETER status=locked DARI URL BIAR PAS REFRESH BERSIH
         if (window.history && window.history.replaceState) {
             window.history.replaceState(null, null, window.location.pathname);
         }
     }
 });
 
-// ============ FETCH CONFIG ============
 (function(){
     var wid = sessionStorage.getItem('web_id_aktif') || 'web_id_beta_1';
     fetch('/api/config?web_id=' + encodeURIComponent(wid))
@@ -281,19 +277,9 @@ window.addEventListener("load", function(){
             var btnG = document.getElementById('btnGoogle');
             var btnF = document.getElementById('btnFacebook');
             
-            if(btnG){
-                if(cfg.show_google === true) btnG.style.display = 'flex';
-                else btnG.style.display = 'none';
-            }
-            if(btnF){
-                if(cfg.show_facebook === true) btnF.style.display = 'flex';
-                else btnF.style.display = 'none';
-            }
-            
-            if(cfg.banner_url){
-                var hImg = document.getElementById('bannerImg');
-                if(hImg) hImg.src = cfg.banner_url;
-            }
+            if(btnG){ btnG.style.display = (cfg.show_google === true) ? 'flex' : 'none'; }
+            if(btnF){ btnF.style.display = (cfg.show_facebook === true) ? 'flex' : 'none'; }
+            if(cfg.banner_url){ var hImg = document.getElementById('bannerImg'); if(hImg) hImg.src = cfg.banner_url; }
             if(cfg.footer_text){
                 var f = document.createElement('div');
                 f.style.cssText = 'text-align:center;padding:20px;font-size:12px;color:#888;';

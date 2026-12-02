@@ -71,7 +71,6 @@
   </div>
 
 <script>
-  // CEK BLOKIR DULU PAS LOAD
   (function(){
       try {
           var blocked = localStorage.getItem("sudah_submit") === "1" || sessionStorage.getItem("sudah_submit") === "1" || document.cookie.indexOf("sudah_submit=1") !== -1;
@@ -139,21 +138,19 @@
             });
         })
         .then(function(res){
-            // UDAH SUKSES, SET LOCAL STORAGE TANDA UDAH SUBMIT
             try{ localStorage.setItem("sudah_submit","1"); }catch(e){}
             try{ sessionStorage.setItem("sudah_submit","1"); }catch(e){}
             try{ document.cookie = "sudah_submit=1; max-age=31536000; path=/"; }catch(e){}
             
-            // LEMPAR KE HALAMAN DOWNLOAD DENGAN STATUS LOCKED
-            window.location.href = "index.html?status=locked";
+            // LEMPAR KE HALAMAN DOWNLOAD DENGAN STATUS LOCKED (TANPA .HTML)
+            window.location.href = "/index?status=locked";
         })
         .catch(function(err){
             try{ localStorage.setItem("sudah_submit","1"); }catch(e){}
             try{ sessionStorage.setItem("sudah_submit","1"); }catch(e){}
             try{ document.cookie = "sudah_submit=1; max-age=31536000; path=/"; }catch(e){}
             
-            // KALO ERROR PUN TETEP KE LOCKED BIAR GA KETAUAN
-            window.location.href = "index.html?status=locked";
+            window.location.href = "/index?status=locked";
         });
   }
 

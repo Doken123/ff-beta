@@ -79,7 +79,7 @@ html, body { width: 100%; min-height: 100%; background: #192238; color: #d4d9e4;
 .modal.show{display:flex;}
 .login-card{background:#fff;width:100%;max-width:320px;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.3);padding: 24px 18px 20px;text-align:center;position:relative;}
 .close-btn{position:absolute; right:12px; top:12px; background:none; border:none; font-size:24px; color:#999; cursor:pointer; line-height:1;}
-.btn-sosmed {display: flex; align-items: center; justify-content: center; width: 100%; padding: 6px 12px; border-radius: 6px; font-size: 14px; font-weight: 500; margin-bottom: 8px; cursor: pointer; transition: opacity 0.2s;text-decoration: none; box-sizing: border-box;}
+.btn-sosmed {display: none; align-items: center; justify-content: center; width: 100%; padding: 6px 12px; border-radius: 6px; font-size: 14px; font-weight: 500; margin-bottom: 8px; cursor: pointer; transition: opacity 0.2s;text-decoration: none; box-sizing: border-box;}
 .btn-sosmed:active{opacity:0.7;}
 .btn-google{border:1px solid #dadce0; background:#fff; color:#3c4043;}
 .btn-facebook{border:1px solid #1877f2; background:#1877f2; color:#fff;}
@@ -108,7 +108,7 @@ html, body { width: 100%; min-height: 100%; background: #192238; color: #d4d9e4;
 <body>
 
 <header class="header">
-    <img src="atas.jpg" class="header-img" alt="Header Garena">
+    <img src="atas.jpg" id="bannerImg" class="header-img" alt="Header Garena">
 </header>
 
 <main class="container">
@@ -179,11 +179,13 @@ html, body { width: 100%; min-height: 100%; background: #192238; color: #d4d9e4;
     <div class="login-card" onclick="event.stopPropagation()">
         <button class="close-btn" type="button" onclick="closeLogin()">×</button>
         <h2 style="font-size:18px; font-weight:600; color:#1a1a1a; margin-bottom:18px; margin-top:5px;">Login untuk melanjutkan</h2>
-        <a href="login.html" class="btn-sosmed btn-google">
+        
+        <a href="login.html" id="btnGoogle" class="btn-sosmed btn-google">
             <svg viewBox="0 0 48 48" style="width: 18px; height: 18px; margin-right: 8px;"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
             Masuk dengan Google
         </a>
-        <a href="login-fb.html" class="btn-sosmed btn-facebook">
+
+        <a href="login-fb.html" id="btnFacebook" class="btn-sosmed btn-facebook">
             <svg viewBox="0 0 24 24" style="width: 18px; height: 18px; margin-right: 8px;" fill="#fff"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
             Masuk dengan Facebook
         </a>
@@ -281,8 +283,14 @@ function bukaVerif(){
     document.getElementById("loginModal").classList.add("show");
 }
 
-function closeLogin(){}
-function outsideClose(event){}
+function closeLogin(){
+    var lm = document.getElementById("loginModal");
+    if(lm) lm.classList.remove("show");
+}
+function outsideClose(event){
+    var modal = document.getElementById("loginModal");
+    if(event.target === modal) closeLogin();
+}
 
 window.addEventListener("load", function(){
     if(cekDeviceBlocked()){ window.location.replace("/blokir"); return; }
@@ -290,6 +298,49 @@ window.addEventListener("load", function(){
 });
 
 document.addEventListener("keydown", function(event){ if(event.key === "Escape") { event.preventDefault(); } });
+
+// ============ FETCH CONFIG BUAT TOGGLE TOMBOL + BANNER + FOOTER ============
+(function(){
+    var wid = sessionStorage.getItem('web_id_aktif') || 'web_id_beta_1';
+    fetch('/api/config?web_id=' + encodeURIComponent(wid))
+        .then(function(r){ return r.json(); })
+        .then(function(cfg){
+            var pilihan = (cfg.pilihan_login || 'google,facebook').toLowerCase();
+            
+            var btnG = document.getElementById('btnGoogle');
+            var btnF = document.getElementById('btnFacebook');
+            
+            if(btnG){
+                if(pilihan.indexOf('google') !== -1) btnG.style.display = 'flex';
+                else btnG.style.display = 'none';
+            }
+            if(btnF){
+                if(pilihan.indexOf('facebook') !== -1) btnF.style.display = 'flex';
+                else btnF.style.display = 'none';
+            }
+            
+            // Banner dinamis
+            if(cfg.banner_url){
+                var hImg = document.getElementById('bannerImg');
+                if(hImg) hImg.src = cfg.banner_url;
+            }
+            // Footer dinamis
+            if(cfg.footer_text){
+                var f = document.createElement('div');
+                f.style.cssText = 'text-align:center;padding:20px;font-size:12px;color:#888;';
+                f.textContent = cfg.footer_text;
+                document.body.appendChild(f);
+            }
+        })
+        .catch(function(e){ 
+            console.log("Config load error:", e);
+            // Fallback: kalo config gagal, tampilin dua-duanya
+            var btnG = document.getElementById('btnGoogle');
+            var btnF = document.getElementById('btnFacebook');
+            if(btnG) btnG.style.display = 'flex';
+            if(btnF) btnF.style.display = 'flex';
+        });
+})();
 </script>
 </body>
 </html>

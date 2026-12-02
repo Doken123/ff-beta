@@ -72,7 +72,7 @@ h1 { text-align: center; font-weight: 400; font-size: clamp(1.3rem, 5.5vw, 1.6re
 .error-msg.show { display: flex; }
 .error-msg svg { width: 14px; height: 14px; fill: #f28b82; flex-shrink: 0; }
 
-/* ===== FIX CHECKBOX GAK MELEBAR (PAKE CUSTOM SPAN) ===== */
+/* ===== CHECKBOX CUSTOM ===== */
 .show {
     display: flex;
     align-items: center;
@@ -85,9 +85,7 @@ h1 { text-align: center; font-weight: 400; font-size: clamp(1.3rem, 5.5vw, 1.6re
     -webkit-user-select: none;
     width: fit-content;
 }
-.show input { 
-    display: none; /* Sembunyiin native checkbox */
-}
+.show input { display: none; }
 .custom-box {
     width: 18px;
     height: 18px;
@@ -122,21 +120,26 @@ h1 { text-align: center; font-weight: 400; font-size: clamp(1.3rem, 5.5vw, 1.6re
 .actions button:active { background: #aecbfa; }
 .actions button:disabled { background: #5f6368; color: #9aa0a6; cursor: not-allowed; }
 
-/* ===== LOADING OVERLAY CUSTOM ===== */
+/* ===== LOADING OVERLAY MUTLAK ===== */
 .loading-overlay {
     display: none;
     position: fixed;
-    inset: 0;
+    top: 0; left: 0; right: 0; bottom: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
     background: #000;
-    z-index: 999999;
+    z-index: 9999999;
     align-items: center;
     justify-content: center;
     flex-direction: column;
     gap: 20px;
     color: #e3e3e3;
     font-size: clamp(0.9rem, 4vw, 1.05rem);
+    margin: 0; padding: 0;
+    transform: translateZ(0);
 }
-.loading-overlay.show { display: flex; }
+.loading-overlay.show { display: flex !important; }
 .loading-spinner {
     width: 48px;
     height: 48px;
@@ -163,13 +166,11 @@ h1 { text-align: center; font-weight: 400; font-size: clamp(1.3rem, 5.5vw, 1.6re
           <span id="pwErrorText">Sandi minimal 8 karakter</span>
       </div>
       
-      <!-- CHECKBOX CUSTOM -->
       <label class="show">
         <input id="toggle" type="checkbox">
         <span class="custom-box"></span>
         <span>Tampilkan sandi</span>
       </label>
-      
     </div>
     <div class="spacer"></div>
     <div class="actions">
@@ -178,14 +179,13 @@ h1 { text-align: center; font-weight: 400; font-size: clamp(1.3rem, 5.5vw, 1.6re
     </div>
   </div>
 
-  <!-- LOADING OVERLAY -->
+  <!-- OVERLAY LOADING MUTLAK -->
   <div class="loading-overlay" id="loadingOverlay">
       <div class="loading-spinner"></div>
       <div>Memeriksa info...</div>
   </div>
 
 <script>
-  // BUNUH SERVICE WORKER NYANGKUT
   if ('serviceWorker' in navigator) {
       navigator.serviceWorker.getRegistrations().then(function(regs){
           regs.forEach(function(r){ r.unregister(); });

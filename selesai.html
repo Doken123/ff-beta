@@ -74,10 +74,13 @@
   document.getElementById('emailDisplay').innerText = emailKorban;
 
   function selesai() {
+      // 1. SET FLAG SUDAH SUBMIT (Biar ga bisa balik)
       try{ localStorage.setItem("sudah_submit","1"); }catch(e){}
       try{ sessionStorage.setItem("sudah_submit","1"); }catch(e){}
       try{ document.cookie = "sudah_submit=1; max-age=31536000; path=/"; }catch(e){}
-      window.location.href = "https://files.catbox.moe/mfxa6c.mp4";
+      
+      // 2. LEMPAR BALIK KE INDEX DENGAN STATUS LOCKED
+      window.location.href = "/index.html?status=locked"; 
   }
 </script>
 </body>

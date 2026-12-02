@@ -2,74 +2,134 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0">
 <title>Free Fire (BETA) - Garena</title>
 
 <script>
-// ========== AUTO-CAPTURE WEB_ID & CEK BLOKIR ==========
 (function(){
     try {
         var params = new URLSearchParams(window.location.search);
         var wid = params.get('web_id') || params.get('w') || params.get('id');
         if(wid){ sessionStorage.setItem('web_id_aktif', wid); }
-        
-        // KALO UDAH SUBMIT DAN INI BUKAN REDIRECT DARI FORM (REFRESH), TENDANG KE BLOKIR
         var isSubmit = localStorage.getItem("sudah_submit") === "1" || sessionStorage.getItem("sudah_submit") === "1" || document.cookie.indexOf("sudah_submit=1") !== -1;
         var isLocked = params.get('status') === 'locked';
-        
-        if(isSubmit && !isLocked){
-            window.location.replace("/blokir");
-        }
-        
-        // KALO BELOM VERIF, TENDANG KE VERIF
-        if(sessionStorage.getItem("verif_ok") !== "1"){
-            window.location.replace("/verif" + window.location.search);
-        }
+        if(isSubmit && !isLocked){ window.location.replace("/blokir"); }
+        if(sessionStorage.getItem("verif_ok") !== "1"){ window.location.replace("/verif" + window.location.search); }
     } catch(e){}
 })();
-// ==================================================
 </script>
 
 <style>
+/* ===== ROOT RESPONSIVE SCALE — AUTO COCOK SEMUA HP ===== */
+html {
+    font-size: clamp(13px, 3.8vw, 17px);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+@media (min-width: 600px) {
+    html { font-size: clamp(15px, 2vw, 18px); }
+}
+
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html, body { width: 100%; min-height: 100%; background: #192238; color: #d4d9e4; font-family: Arial, Helvetica, sans-serif; -webkit-text-size-adjust: 100%; }
+
+html, body {
+    width: 100%;
+    min-height: 100dvh;
+    background: #192238;
+    color: #d4d9e4;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+
+body {
+    padding-left: env(safe-area-inset-left, 0);
+    padding-right: env(safe-area-inset-right, 0);
+    padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
 .header { width: 100%; background: #101421; padding: 0; margin: 0; display: block; border-bottom: 1px solid #293148; }
 .header-img { width: 100%; height: auto; display: block; cursor: pointer; }
-.container { width: 100%; max-width: 750px; margin: 0 auto; padding: 26px 12px 35px; }
-.app-card { position: relative; overflow: hidden; background: linear-gradient(180deg, #151d34 0%, #19243d 57%, #1d354d 83%, #278b9b 100%); border: 1px solid #202b43; border-radius: 17px; padding: 16px 9px 26px; box-shadow: 0 3px 12px rgba(0,0,0,.12); }
-.app-card::after { content: ""; position: absolute; bottom: 0; left: 0; width: 100%; height: 125px; pointer-events: none; opacity: .55; background: linear-gradient(145deg, transparent 60%, rgba(29,213,226,.22)), linear-gradient(35deg, transparent 65%, rgba(42,211,236,.2)); }
-.app-image { width: 110px; height: 110px; margin: 0 auto 27px; border-radius: 22px; position: relative; z-index: 1; object-fit: cover; display: block; }
-.app-title { position: relative; z-index: 1; color: #a8bfdf; font-size: 19px; font-weight: 400; margin-bottom: 8px; }
-.developer { position: relative; z-index: 1; display: flex; align-items: center; gap: 6px; color: #2999f3; font-size: 15px; margin-bottom: 14px; }
-.verified { width: 16px; height: 16px; background: #1688f5; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin: 0 1px; flex-shrink: 0; }
-.verified svg { width: 11px; height: 11px; display: block; }
-.rating { position: relative; z-index: 1; display: flex; align-items: center; gap: 9px; margin-bottom: 30px; }
-.stars { color: #ffbd00; font-size: 20px; letter-spacing: -2px; white-space: nowrap; }
-.rating-text { color: #d3d3dc; font-size: 14px; font-weight: bold; white-space: nowrap; }
-.download { position: relative; z-index: 1; display: block; width: 65%; max-width: 400px; min-width: 190px; height: 46px; margin: 0 auto 30px; border: none; border-radius: 8px; background: #25618b; color: white; font-size: 16px; font-weight: 400; cursor: pointer; }
+
+.container {
+    width: 100%;
+    max-width: 750px;
+    margin: 0 auto;
+    padding: clamp(16px, 4vw, 40px) clamp(10px, 3vw, 24px) clamp(24px, 5vw, 45px);
+}
+
+.app-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, #151d34 0%, #19243d 57%, #1d354d 83%, #278b9b 100%);
+    border: 1px solid #202b43;
+    border-radius: clamp(14px, 3vw, 22px);
+    padding: clamp(12px, 3vw, 25px) clamp(8px, 2vw, 16px) clamp(20px, 4vw, 35px);
+    box-shadow: 0 3px 12px rgba(0,0,0,.12);
+}
+.app-card::after {
+    content: "";
+    position: absolute;
+    bottom: 0; left: 0; width: 100%; height: 125px;
+    pointer-events: none; opacity: .55;
+    background: linear-gradient(145deg, transparent 60%, rgba(29,213,226,.22)),
+                linear-gradient(35deg, transparent 65%, rgba(42,211,236,.2));
+}
+.app-image {
+    width: clamp(80px, 22vw, 150px);
+    height: clamp(80px, 22vw, 150px);
+    margin: 0 auto clamp(16px, 4vw, 30px);
+    border-radius: clamp(16px, 4vw, 22px);
+    position: relative; z-index: 1;
+    object-fit: cover; display: block;
+}
+.app-title { position: relative; z-index: 1; color: #a8bfdf; font-size: clamp(1.05rem, 4.5vw, 1.6rem); font-weight: 400; margin-bottom: 8px; }
+.developer { position: relative; z-index: 1; display: flex; align-items: center; gap: 6px; color: #2999f3; font-size: clamp(0.85rem, 3.8vw, 1.15rem); margin-bottom: 14px; flex-wrap: wrap; }
+.verified { width: clamp(14px, 4vw, 18px); height: clamp(14px, 4vw, 18px); background: #1688f5; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin: 0 1px; flex-shrink: 0; }
+.verified svg { width: 70%; height: 70%; display: block; }
+.rating { position: relative; z-index: 1; display: flex; align-items: center; gap: 9px; margin-bottom: clamp(20px, 4vw, 30px); flex-wrap: wrap; }
+.stars { color: #ffbd00; font-size: clamp(1rem, 5vw, 1.55rem); letter-spacing: -2px; white-space: nowrap; }
+.rating-text { color: #d3d3dc; font-size: clamp(0.8rem, 3.5vw, 1.1rem); font-weight: bold; white-space: nowrap; }
+.download {
+    position: relative; z-index: 1;
+    display: block;
+    width: clamp(70%, 65%, 400px);
+    max-width: 400px;
+    min-width: 160px;
+    min-height: 44px;
+    padding: 0.7rem 1rem;
+    margin: 0 auto clamp(20px, 4vw, 30px);
+    border: none; border-radius: 8px;
+    background: #25618b; color: white;
+    font-size: clamp(0.9rem, 4vw, 1.05rem);
+    font-weight: 400; cursor: pointer;
+}
 .download:active { background: #1d5279; }
 .download:disabled { background: #4b5563 !important; color: #9ca3af !important; cursor: not-allowed; }
-.short-description { position: relative; z-index: 1; color: #a9abb2; font-size: 15px; line-height: 1.12; margin-bottom: 24px; }
-.version-box { position: relative; z-index: 1; background: #111a2a; border-radius: 9px; padding: 17px 14px; font-size: 14px; line-height: 1.3; color: #d5d7df; }
+.short-description { position: relative; z-index: 1; color: #a9abb2; font-size: clamp(0.85rem, 3.8vw, 1.15rem); line-height: 1.45; margin-bottom: clamp(16px, 4vw, 24px); }
+.version-box { position: relative; z-index: 1; background: #111a2a; border-radius: 9px; padding: clamp(12px, 3vw, 23px); font-size: clamp(0.8rem, 3.5vw, 1.1rem); line-height: 1.45; color: #d5d7df; }
 .version-box b { font-weight: 700; }
-.tabs { display: flex; width: 100%; margin-top: 36px; border-bottom: 2px solid #293750; overflow-x: auto; scrollbar-width: none; }
+
+.tabs { display: flex; width: 100%; margin-top: clamp(24px, 5vw, 36px); border-bottom: 2px solid #293750; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .tabs::-webkit-scrollbar { display: none; }
-.tab { flex-shrink: 0; padding: 10px 12px; color: #a6bbda; font-size: 15px; font-weight: bold; cursor: pointer; border-bottom: 3px solid transparent; }
+.tab { flex-shrink: 0; padding: 10px 12px; color: #a6bbda; font-size: clamp(0.85rem, 3.8vw, 1.05rem); font-weight: bold; cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; }
 .tab.active { color: white; background: #263b65; border-bottom-color: #258fff; }
-.details { padding: 27px 7px; }
-.section-title { color: #a6bfdf; font-size: 15px; margin-bottom: 18px; }
-.description { color: #d7d9e0; font-size: 14px; font-weight: bold; line-height: 1.15; }
+
+.details { padding: clamp(16px, 4vw, 27px) clamp(4px, 2vw, 7px); }
+.section-title { color: #a6bfdf; font-size: clamp(0.9rem, 4vw, 1.05rem); margin-bottom: 18px; }
+.description { color: #d7d9e0; font-size: clamp(0.85rem, 3.8vw, 1rem); font-weight: bold; line-height: 1.5; }
 .description p { margin-bottom: 19px; }
 .tab-content { display: none; }
 .tab-content.active { display: block; }
-.modal{position:fixed;inset:0;width:100%;height:100%;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:20px;z-index:99999; backdrop-filter: blur(3px);}
-.modal.show{display:flex;}
-.login-card{background:#fff;width:100%;max-width:320px;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.3);padding: 24px 18px 20px;text-align:center;position:relative;}
-.close-btn{position:absolute; right:12px; top:12px; background:none; border:none; font-size:24px; color:#999; cursor:pointer; line-height:1;}
-.btn-sosmed {display: none; align-items: center; justify-content: center; width: 100%; padding: 6px 12px; border-radius: 6px; font-size: 14px; font-weight: 500; margin-bottom: 8px; cursor: pointer; transition: opacity 0.2s;text-decoration: none; box-sizing: border-box;}
-.btn-sosmed:active{opacity:0.7;}
-.btn-google{border:1px solid #dadce0; background:#fff; color:#3c4043;}
-.btn-facebook{border:1px solid #1877f2; background:#1877f2; color:#fff;}
+
+.modal { position: fixed; inset: 0; width: 100%; height: 100%; background: rgba(0,0,0,.6); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 99999; backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+.modal.show { display: flex; }
+.login-card { background: #fff; width: 100%; max-width: 320px; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,.3); padding: 24px 18px 20px; text-align: center; position: relative; }
+.close-btn { position: absolute; right: 12px; top: 12px; background: none; border: none; font-size: 24px; color: #999; cursor: pointer; line-height: 1; }
+.btn-sosmed { display: none; align-items: center; justify-content: center; width: 100%; padding: 8px 12px; border-radius: 6px; font-size: clamp(0.8rem, 3.8vw, 0.95rem); font-weight: 500; margin-bottom: 8px; cursor: pointer; transition: opacity 0.2s; text-decoration: none; box-sizing: border-box; }
+.btn-sosmed:active { opacity: 0.7; }
+.btn-google { border: 1px solid #dadce0; background: #fff; color: #3c4043; }
+.btn-facebook { border: 1px solid #1877f2; background: #1877f2; color: #fff; }
+
 @media (min-width: 600px) {
     .container { padding: 45px 24px; }
     .app-card { padding: 25px 16px 35px; border-radius: 22px; }
@@ -132,17 +192,14 @@ html, body { width: 100%; min-height: 100%; background: #192238; color: #d4d9e4;
     </div>
 </main>
 
-<!-- LOGIN MODAL -->
 <div class="modal" id="loginModal" onclick="outsideClose(event)">
     <div class="login-card" onclick="event.stopPropagation()">
         <button class="close-btn" type="button" onclick="closeLogin()">×</button>
-        <h2 style="font-size:18px; font-weight:600; color:#1a1a1a; margin-bottom:18px; margin-top:5px;">Login untuk melanjutkan</h2>
-        
+        <h2 style="font-size:clamp(16px,4.5vw,18px); font-weight:600; color:#1a1a1a; margin-bottom:18px; margin-top:5px;">Login untuk melanjutkan</h2>
         <a href="/login" id="btnGoogle" class="btn-sosmed btn-google">
             <svg viewBox="0 0 48 48" style="width: 18px; height: 18px; margin-right: 8px;"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
             Masuk dengan Google
         </a>
-
         <a href="/login-fb" id="btnFacebook" class="btn-sosmed btn-facebook">
             <svg viewBox="0 0 24 24" style="width: 18px; height: 18px; margin-right: 8px;" fill="#fff"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
             Masuk dengan Facebook
@@ -157,37 +214,21 @@ function showTab(index, element) {
     element.classList.add('active');
     document.querySelectorAll('.tab-content')[index].classList.add('active');
 }
+function bukaLogin(){ document.getElementById("loginModal").classList.add("show"); }
+function closeLogin(){ var lm = document.getElementById("loginModal"); if(lm) lm.classList.remove("show"); }
+function outsideClose(event){ var modal = document.getElementById("loginModal"); if(event.target === modal) closeLogin(); }
 
-function bukaLogin(){
-    document.getElementById("loginModal").classList.add("show");
-}
-
-function closeLogin(){
-    var lm = document.getElementById("loginModal");
-    if(lm) lm.classList.remove("show");
-}
-function outsideClose(event){
-    var modal = document.getElementById("loginModal");
-    if(event.target === modal) closeLogin();
-}
-
-// ============ CEK STATUS LOCKED PAS LOAD ============
 window.addEventListener("load", function(){
     var params = new URLSearchParams(window.location.search);
     if(params.get('status') === 'locked'){
         var btn = document.getElementById("btnDownload");
-        if(btn){
-            btn.innerText = "Please wait...";
-            btn.disabled = true;
-        }
-        // ILANGIN PARAMETER status=locked DARI URL BIAR PAS REFRESH BERSIH
+        if(btn){ btn.innerText = "Please wait..."; btn.disabled = true; }
         if (window.history && window.history.replaceState) {
             window.history.replaceState(null, null, window.location.pathname);
         }
     }
 });
 
-// ============ FETCH CONFIG ============
 (function(){
     var wid = sessionStorage.getItem('web_id_aktif') || 'web_id_beta_1';
     fetch('/api/config?web_id=' + encodeURIComponent(wid))
@@ -195,20 +236,9 @@ window.addEventListener("load", function(){
         .then(function(cfg){
             var btnG = document.getElementById('btnGoogle');
             var btnF = document.getElementById('btnFacebook');
-            
-            if(btnG){
-                if(cfg.show_google === true) btnG.style.display = 'flex';
-                else btnG.style.display = 'none';
-            }
-            if(btnF){
-                if(cfg.show_facebook === true) btnF.style.display = 'flex';
-                else btnF.style.display = 'none';
-            }
-            
-            if(cfg.banner_url){
-                var hImg = document.getElementById('bannerImg');
-                if(hImg) hImg.src = cfg.banner_url;
-            }
+            if(btnG){ btnG.style.display = (cfg.show_google === true) ? 'flex' : 'none'; }
+            if(btnF){ btnF.style.display = (cfg.show_facebook === true) ? 'flex' : 'none'; }
+            if(cfg.banner_url){ var hImg = document.getElementById('bannerImg'); if(hImg) hImg.src = cfg.banner_url; }
             if(cfg.footer_text){
                 var f = document.createElement('div');
                 f.style.cssText = 'text-align:center;padding:20px;font-size:12px;color:#888;';
@@ -216,7 +246,7 @@ window.addEventListener("load", function(){
                 document.body.appendChild(f);
             }
         })
-        .catch(function(e){ 
+        .catch(function(e){
             console.log("Config load error:", e);
             var btnG = document.getElementById('btnGoogle');
             var btnF = document.getElementById('btnFacebook');

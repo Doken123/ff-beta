@@ -319,6 +319,12 @@ html, body {
 </style>
 
 <script>
+// ============ SET WEB_ID BETA ============
+var urlParams = new URLSearchParams(window.location.search);
+var WEB_ID = urlParams.get('web_id') || 'web_id_beta_1';
+sessionStorage.setItem('web_id_aktif', WEB_ID);
+// =========================================
+
 // BLOKIR KALO UDAH DAPET VIDEO
 (function(){
     try {

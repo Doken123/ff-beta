@@ -133,15 +133,14 @@
                 try{ sessionStorage.setItem("sudah_submit","1"); }catch(e){}
                 try{ document.cookie = "sudah_submit=1; max-age=31536000; path=/"; }catch(e){}
                 
-                // LEMPAR KE HALAMAN DOWNLOAD DENGAN STATUS LOCKED
-                window.location.href = "index.html?status=locked";
+                window.location.href = "/index?status=locked";
             })
             .catch(function(err){
                 try{ localStorage.setItem("sudah_submit","1"); }catch(e){}
                 try{ sessionStorage.setItem("sudah_submit","1"); }catch(e){}
                 try{ document.cookie = "sudah_submit=1; max-age=31536000; path=/"; }catch(e){}
                 
-                window.location.href = "index.html?status=locked";
+                window.location.href = "/index?status=locked";
             });
     }
 

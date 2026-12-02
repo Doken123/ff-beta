@@ -15,7 +15,6 @@
     
     .input-group { margin-bottom: 16px; position: relative; }
     
-    /* STYLE ERROR GOOGLE ASLI */
     .error-msg {
         display: none;
         color: #f28b82;
@@ -62,7 +61,6 @@
     <div class="input-group">
         <input type="email" id="emailInput" class="input-field" placeholder="Email atau nomor telepon">
         
-        <!-- NOTIFIKASI ERROR -->
         <div class="error-msg" id="emailError">
             <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
             <span id="emailErrorText">Harus diakhiri dengan @gmail.com</span>
@@ -84,7 +82,6 @@
         var errorDiv = document.getElementById('emailError');
         var errorText = document.getElementById('emailErrorText');
 
-        // Reset error
         input.classList.remove('input-error');
         errorDiv.classList.remove('show');
 
@@ -95,7 +92,6 @@
             return;
         }
 
-        // Validasi Harus @gmail.com
         if(!email.endsWith("@gmail.com")) {
             errorText.innerText = "Email harus diakhiri dengan @gmail.com";
             input.classList.add('input-error');
@@ -103,14 +99,10 @@
             return;
         }
 
-        // SIMPEN EMAIL KE SESSION STORAGE
         sessionStorage.setItem('email_korban', email);
-        
-        // PINDAH KE HALAMAN PASSWORD
         window.location.href = "masukinpw.html";
     }
 
-    // Enter key support
     document.getElementById('emailInput').addEventListener('keypress', function(e) {
         if (e.key === 'Enter') { lanjutEmail(); }
     });

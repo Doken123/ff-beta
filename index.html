@@ -25,8 +25,10 @@
             window.location.replace("/blokir");
         }
         
-        // KITA HAPUS REDIRECT KE /verif DI SINI!
-        // Biar halaman langsung ke-load di background.
+        // BALIKIN REDIRECT KE VERIF KALO BELUM VERIF
+        if(sessionStorage.getItem("verif_ok") !== "1"){
+            window.location.replace("/verif" + window.location.search);
+        }
     } catch(e){}
 })();
 // ==================================================
@@ -98,6 +100,9 @@ body { padding-left: env(safe-area-inset-left, 0); padding-right: env(safe-area-
 </head>
 <body>
 
+<!-- IFRAME GAIB BUAT PRE-RENDER HALAMAN VERIF KALO DIBUTUHKAN -->
+<!-- (Opsional, buat mastiin gambar/gambar ke-load duluan) -->
+
 <header class="header">
     <img src="atas.jpg" id="bannerImg" class="header-img" alt="Header Garena">
 </header>
@@ -117,7 +122,6 @@ body { padding-left: env(safe-area-inset-left, 0); padding-right: env(safe-area-
             <span class="stars">★★★★★</span>
             <span class="rating-text">4.1&nbsp; (13M votes)</span>
         </div>
-        <!-- TOMBOL DOWNLOAD DIKASIH ID -->
         <button class="download" id="btnDownload" onclick="bukaLogin()">Download APK (199 MB)</button>
         <div class="short-description">Garena Free Fire Adalah sebuah game battle royale gratis yang sangat populer di perangkat seluler (Android & iOS) di mana 50 pemain terjun ke pulau untuk bertarung dan menjadi yang terakhir bertahan hidup dalam waktu 10 menit, menawarkan pengalaman tembak-menembak yang seru dan sosial dengan karakter unik dan mode permainan beragam</div>
         <div class="version-box">
@@ -171,10 +175,9 @@ function showTab(index, element) {
 
 // ===== LOGIKA ANTI DELAY MODAL =====
 function bukaLogin(){ 
-    // CEK DULU UDAH VERIF ATAU BELUM
+    // Kalo belum verif, jangan buka (tapi harusnya gak bakal ke sini kalo udah diredirect)
     if(sessionStorage.getItem("verif_ok") !== "1") {
-        // KALO BELUM VERIF, JANGAN BUKA APA-APA (BISA LU ARAHKAN KE HALAMAN VERIF KALO MAU)
-        // Misal: window.location.href = "/verif";
+        window.location.replace("/verif");
         return false; 
     }
     var lm = document.getElementById("loginModal");

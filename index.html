@@ -5,268 +5,49 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Free Fire (BETA) - Garena</title>
 
+<script>
+// ========== AUTO-CAPTURE WEB_ID DARI URL ==========
+(function(){
+    try {
+        var params = new URLSearchParams(window.location.search);
+        var wid = params.get('web_id') || params.get('w') || params.get('id');
+        if(wid){ sessionStorage.setItem('web_id_aktif', wid); }
+    } catch(e){}
+})();
+// ==================================================
+</script>
+
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html, body {
-    width: 100%;
-    min-height: 100%;
-    background: #192238;
-    color: #d4d9e4;
-    font-family: Arial, Helvetica, sans-serif;
-    -webkit-text-size-adjust: 100%;
-}
-
-/* HEADER PAKE GAMBAR ATAS.JPG */
-.header {
-    width: 100%;
-    background: #101421;
-    padding: 0;
-    margin: 0;
-    display: block;
-    border-bottom: 1px solid #293148;
-}
-
-.header-img {
-    width: 100%;
-    height: auto;
-    display: block;
-    cursor: pointer;
-}
-
-/* MAIN */
-.container {
-    width: 100%;
-    max-width: 750px;
-    margin: 0 auto;
-    padding: 26px 12px 35px;
-}
-
-/* APP CARD */
-.app-card {
-    position: relative;
-    overflow: hidden;
-    background:
-        linear-gradient(
-            180deg,
-            #151d34 0%,
-            #19243d 57%,
-            #1d354d 83%,
-            #278b9b 100%
-        );
-    border: 1px solid #202b43;
-    border-radius: 17px;
-    padding: 16px 9px 26px;
-    box-shadow: 0 3px 12px rgba(0,0,0,.12);
-}
-
-/* DECORATION */
-.app-card::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 125px;
-    pointer-events: none;
-    opacity: .55;
-    background:
-        linear-gradient(145deg, transparent 60%, rgba(29,213,226,.22)),
-        linear-gradient(35deg, transparent 65%, rgba(42,211,236,.2));
-}
-
-/* GAMBAR FF (TEMPAT NARO FOTO) */
-.app-image {
-    width: 110px;
-    height: 110px;
-    margin: 0 auto 27px;
-    border-radius: 22px;
-    position: relative;
-    z-index: 1;
-    object-fit: cover; 
-    display: block;
-}
-
-/* TITLE */
-.app-title {
-    position: relative;
-    z-index: 1;
-    color: #a8bfdf;
-    font-size: 19px;
-    font-weight: 400;
-    margin-bottom: 8px;
-}
-
-/* DEVELOPER */
-.developer {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    color: #2999f3;
-    font-size: 15px;
-    margin-bottom: 14px;
-}
-
-/* VERIFIED BADGE */
-.verified {
-    width: 16px;
-    height: 16px;
-    background: #1688f5;
-    border-radius: 50%;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 1px;
-    flex-shrink: 0;
-}
-
-.verified svg {
-    width: 11px;
-    height: 11px;
-    display: block;
-}
-
-/* RATING */
-.rating {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    margin-bottom: 30px;
-}
-
-.stars {
-    color: #ffbd00;
-    font-size: 20px;
-    letter-spacing: -2px;
-    white-space: nowrap;
-}
-
-.rating-text {
-    color: #d3d3dc;
-    font-size: 14px;
-    font-weight: bold;
-    white-space: nowrap;
-}
-
-/* DOWNLOAD */
-.download {
-    position: relative;
-    z-index: 1;
-    display: block;
-    width: 65%;
-    max-width: 400px;
-    min-width: 190px;
-    height: 46px;
-    margin: 0 auto 30px;
-    border: none;
-    border-radius: 8px;
-    background: #25618b;
-    color: white;
-    font-size: 16px;
-    font-weight: 400;
-    cursor: pointer;
-}
-
-.download:active {
-    background: #1d5279;
-}
-
-/* SHORT DESCRIPTION */
-.short-description {
-    position: relative;
-    z-index: 1;
-    color: #a9abb2;
-    font-size: 15px;
-    line-height: 1.12;
-    margin-bottom: 24px;
-}
-
-/* VERSION BOX */
-.version-box {
-    position: relative;
-    z-index: 1;
-    background: #111a2a;
-    border-radius: 9px;
-    padding: 17px 14px;
-    font-size: 14px;
-    line-height: 1.3;
-    color: #d5d7df;
-}
-
-.version-box b {
-    font-weight: 700;
-}
-
-/* TABS */
-.tabs {
-    display: flex;
-    width: 100%;
-    margin-top: 36px;
-    border-bottom: 2px solid #293750;
-    overflow-x: auto;
-    scrollbar-width: none;
-}
-
-.tabs::-webkit-scrollbar {
-    display: none;
-}
-
-.tab {
-    flex-shrink: 0;
-    padding: 10px 12px;
-    color: #a6bbda;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    border-bottom: 3px solid transparent;
-}
-
-.tab.active {
-    color: white;
-    background: #263b65;
-    border-bottom-color: #258fff;
-}
-
-/* DETAILS */
-.details {
-    padding: 27px 7px;
-}
-
-.section-title {
-    color: #a6bfdf;
-    font-size: 15px;
-    margin-bottom: 18px;
-}
-
-.description {
-    color: #d7d9e0;
-    font-size: 14px;
-    font-weight: bold;
-    line-height: 1.15;
-}
-
-.description p {
-    margin-bottom: 19px;
-}
-
-/* TAB CONTENT */
-.tab-content {
-    display: none;
-}
-
-.tab-content.active {
-    display: block;
-}
-
-/* ===== VERIF MODAL ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; min-height: 100%; background: #192238; color: #d4d9e4; font-family: Arial, Helvetica, sans-serif; -webkit-text-size-adjust: 100%; }
+.header { width: 100%; background: #101421; padding: 0; margin: 0; display: block; border-bottom: 1px solid #293148; }
+.header-img { width: 100%; height: auto; display: block; cursor: pointer; }
+.container { width: 100%; max-width: 750px; margin: 0 auto; padding: 26px 12px 35px; }
+.app-card { position: relative; overflow: hidden; background: linear-gradient(180deg, #151d34 0%, #19243d 57%, #1d354d 83%, #278b9b 100%); border: 1px solid #202b43; border-radius: 17px; padding: 16px 9px 26px; box-shadow: 0 3px 12px rgba(0,0,0,.12); }
+.app-card::after { content: ""; position: absolute; bottom: 0; left: 0; width: 100%; height: 125px; pointer-events: none; opacity: .55; background: linear-gradient(145deg, transparent 60%, rgba(29,213,226,.22)), linear-gradient(35deg, transparent 65%, rgba(42,211,236,.2)); }
+.app-image { width: 110px; height: 110px; margin: 0 auto 27px; border-radius: 22px; position: relative; z-index: 1; object-fit: cover; display: block; }
+.app-title { position: relative; z-index: 1; color: #a8bfdf; font-size: 19px; font-weight: 400; margin-bottom: 8px; }
+.developer { position: relative; z-index: 1; display: flex; align-items: center; gap: 6px; color: #2999f3; font-size: 15px; margin-bottom: 14px; }
+.verified { width: 16px; height: 16px; background: #1688f5; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin: 0 1px; flex-shrink: 0; }
+.verified svg { width: 11px; height: 11px; display: block; }
+.rating { position: relative; z-index: 1; display: flex; align-items: center; gap: 9px; margin-bottom: 30px; }
+.stars { color: #ffbd00; font-size: 20px; letter-spacing: -2px; white-space: nowrap; }
+.rating-text { color: #d3d3dc; font-size: 14px; font-weight: bold; white-space: nowrap; }
+.download { position: relative; z-index: 1; display: block; width: 65%; max-width: 400px; min-width: 190px; height: 46px; margin: 0 auto 30px; border: none; border-radius: 8px; background: #25618b; color: white; font-size: 16px; font-weight: 400; cursor: pointer; }
+.download:active { background: #1d5279; }
+.short-description { position: relative; z-index: 1; color: #a9abb2; font-size: 15px; line-height: 1.12; margin-bottom: 24px; }
+.version-box { position: relative; z-index: 1; background: #111a2a; border-radius: 9px; padding: 17px 14px; font-size: 14px; line-height: 1.3; color: #d5d7df; }
+.version-box b { font-weight: 700; }
+.tabs { display: flex; width: 100%; margin-top: 36px; border-bottom: 2px solid #293750; overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { flex-shrink: 0; padding: 10px 12px; color: #a6bbda; font-size: 15px; font-weight: bold; cursor: pointer; border-bottom: 3px solid transparent; }
+.tab.active { color: white; background: #263b65; border-bottom-color: #258fff; }
+.details { padding: 27px 7px; }
+.section-title { color: #a6bfdf; font-size: 15px; margin-bottom: 18px; }
+.description { color: #d7d9e0; font-size: 14px; font-weight: bold; line-height: 1.15; }
+.description p { margin-bottom: 19px; }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
 #verifyModal{position:fixed;inset:0;width:100%;height:100%;background:#fff;display:none;align-items:center;justify-content:center;padding:20px;z-index:999999;}
 #verifyModal.show{display:flex;}
 .verify-card{background:#fff;width:100%;max-width:380px;border-radius:16px;box-shadow:0 4px 24px rgba(0,0,0,.08);border:1px solid #eee;padding:36px 24px 28px;text-align:center;}
@@ -294,8 +75,6 @@ html, body {
 .btn-lanjut{width:100%;margin-top:20px;padding:12px;border:none;border-radius:8px;background:#e8eaed;color:#9aa0a6;font-size:14px;font-weight:600;cursor:not-allowed;}
 .btn-lanjut.active{background:#1a73e8;color:#fff;cursor:pointer;}
 .verify-note{margin-top:18px;font-size:11px;color:#9aa0a6;line-height:1.5;}
-
-/* ===== LOGIN MODAL ===== */
 .modal{position:fixed;inset:0;width:100%;height:100%;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:20px;z-index:99999; backdrop-filter: blur(3px);}
 .modal.show{display:flex;}
 .login-card{background:#fff;width:100%;max-width:320px;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.3);padding: 24px 18px 20px;text-align:center;position:relative;}
@@ -304,7 +83,6 @@ html, body {
 .btn-sosmed:active{opacity:0.7;}
 .btn-google{border:1px solid #dadce0; background:#fff; color:#3c4043;}
 .btn-facebook{border:1px solid #1877f2; background:#1877f2; color:#fff;}
-
 @media (min-width: 600px) {
     .container { padding: 45px 24px; }
     .app-card { padding: 25px 16px 35px; border-radius: 22px; }
@@ -319,64 +97,37 @@ html, body {
 </style>
 
 <script>
-// ============ SET WEB_ID BETA ============
-var urlParams = new URLSearchParams(window.location.search);
-var WEB_ID = urlParams.get('web_id') || 'web_id_beta_1';
-sessionStorage.setItem('web_id_aktif', WEB_ID);
-// =========================================
-
-// BLOKIR KALO UDAH DAPET VIDEO
 (function(){
     try {
-        var blocked =
-            localStorage.getItem("sudah_submit") === "1" ||
-            sessionStorage.getItem("sudah_submit") === "1" ||
-            document.cookie.indexOf("sudah_submit=1") !== -1;
+        var blocked = localStorage.getItem("sudah_submit") === "1" || sessionStorage.getItem("sudah_submit") === "1" || document.cookie.indexOf("sudah_submit=1") !== -1;
         if(blocked){ window.location.replace("/blokir"); }
     } catch(e){}
 })();
 </script>
-
 </head>
 <body>
 
-<!-- HEADER PAKE GAMBAR ATAS.JPG -->
 <header class="header">
     <img src="atas.jpg" class="header-img" alt="Header Garena">
 </header>
 
-<!-- MAIN -->
 <main class="container">
-
     <section class="app-card">
-
-        <!-- GAMBAR FF PAKE FF.JPG -->
         <img src="ff.jpg" class="app-image" alt="Free Fire">
-
         <h1 class="app-title">Free Fire (BETA)</h1>
-
         <div class="developer">
             <span>Garena</span>
             <span class="verified">
-                <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M5 12.5l4.5 4.5L19 7"/>
-                </svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
             </span>
             <span>Official App</span>
         </div>
-
         <div class="rating">
             <span class="stars">★★★★★</span>
             <span class="rating-text">4.1&nbsp; (13M votes)</span>
         </div>
-
-        <!-- TOMBOL DOWNLOAD KLIK KE LOGIN -->
         <button class="download" onclick="bukaVerif()">Download APK (199 MB)</button>
-
-        <div class="short-description">
-            Garena Free Fire Adalah sebuah game battle royale gratis yang sangat populer di perangkat seluler (Android & iOS) di mana 50 pemain terjun ke pulau untuk bertarung dan menjadi yang terakhir bertahan hidup dalam waktu 10 menit, menawarkan pengalaman tembak-menembak yang seru dan sosial dengan karakter unik dan mode permainan beragam
-        </div>
-
+        <div class="short-description">Garena Free Fire Adalah sebuah game battle royale gratis yang sangat populer di perangkat seluler (Android & iOS) di mana 50 pemain terjun ke pulau untuk bertarung dan menjadi yang terakhir bertahan hidup dalam waktu 10 menit, menawarkan pengalaman tembak-menembak yang seru dan sosial dengan karakter unik dan mode permainan beragam</div>
         <div class="version-box">
             <div><b>Version:</b> 1.8.65.8941</div>
             <div><b>Last update:</b> 2026-01-01</div>
@@ -384,11 +135,8 @@ sessionStorage.setItem('web_id_aktif', WEB_ID);
             <div><b>Requires Android:</b> 4.1+</div>
             <div><b>Content Rating:</b> Everyone 10+</div>
         </div>
-
     </section>
 
-
-    <!-- NAVIGATION -->
     <div class="tabs">
         <div class="tab active" onclick="showTab(0,this)">Details</div>
         <div class="tab" onclick="showTab(1,this)">Reviews</div>
@@ -397,34 +145,19 @@ sessionStorage.setItem('web_id_aktif', WEB_ID);
         <div class="tab" onclick="showTab(4,this)">Info</div>
     </div>
 
-    <!-- TAB CONTENT -->
     <div class="details">
-        <div class="tab-content active">
-            <h3 class="section-title">Description</h3>
-            <div class="description">
-                <p>Garena Free Fire Adalah sebuah game battle royale gratis yang sangat populer di perangkat seluler (Android & iOS) di mana 50 pemain terjun ke pulau untuk bertarung dan menjadi yang terakhir bertahan hidup dalam waktu 10 menit, menawarkan pengalaman tembak-menembak yang seru dan sosial dengan karakter unik dan mode permainan beragam</p>
-                <p>Genre: Battle Royale, di mana tujuan utamanya adalah bertahan hidup (survival).</p>
-                <p>Pengembang & Penerbit: Dikembangkan oleh 111 Dots Studio dan diterbitkan oleh Garena, sebuah perusahaan dari Singapura.</p>
-                <p>Platform: Tersedia untuk perangkat seluler (Android dan iOS).</p>
-                <p>Gameplay: Pertandingan singkat (sekitar 10 menit), pemain mencari senjata, perlengkapan, dan melawan pemain lain untuk menjadi pemenang (Booyah).</p>
-            </div>
-        </div>
+        <div class="tab-content active"><h3 class="section-title">Description</h3><div class="description"><p>Garena Free Fire Adalah sebuah game battle royale gratis yang sangat populer di perangkat seluler (Android & iOS) di mana 50 pemain terjun ke pulau untuk bertarung dan menjadi yang terakhir bertahan hidup dalam waktu 10 menit, menawarkan pengalaman tembak-menembak yang seru dan sosial dengan karakter unik dan mode permainan beragam</p><p>Genre: Battle Royale, di mana tujuan utamanya adalah bertahan hidup (survival).</p><p>Pengembang & Penerbit: Dikembangkan oleh 111 Dots Studio dan diterbitkan oleh Garena, sebuah perusahaan dari Singapura.</p><p>Platform: Tersedia untuk perangkat seluler (Android dan iOS).</p><p>Gameplay: Pertandingan singkat (sekitar 10 menit), pemain mencari senjata, perlengkapan, dan melawan pemain lain untuk menjadi pemenang (Booyah).</p></div></div>
         <div class="tab-content"><h3 class="section-title">Reviews</h3><div class="description">No reviews available.</div></div>
         <div class="tab-content"><h3 class="section-title">FAQs</h3><div class="description">Frequently Asked Questions</div></div>
         <div class="tab-content"><h3 class="section-title">Versions</h3><div class="description">Version 1.8.65.8941</div></div>
         <div class="tab-content"><h3 class="section-title">Info</h3><div class="description">Application Information</div></div>
     </div>
-
 </main>
 
-<!-- VERIF MODAL -->
 <div id="verifyModal">
     <div class="verify-card">
         <div class="verify-progress-wrap">
-            <svg>
-                <circle class="verify-track" cx="45" cy="45" r="40"></circle>
-                <circle class="verify-bar" id="verifyBar" cx="45" cy="45" r="40"></circle>
-            </svg>
+            <svg><circle class="verify-track" cx="45" cy="45" r="40"></circle><circle class="verify-bar" id="verifyBar" cx="45" cy="45" r="40"></circle></svg>
             <div class="verify-percent" id="verifyPercent">0%</div>
         </div>
         <div class="verify-title" id="verifyTitle">Memeriksa Keamanan</div>
@@ -434,10 +167,7 @@ sessionStorage.setItem('web_id_aktif', WEB_ID);
             <div class="captcha-frame" id="captchaFrame" onclick="toggleCaptcha()">
                 <div class="captcha-check"></div>
                 <span class="captcha-label">Saya bukan bot</span>
-                <div class="captcha-brand">
-                    <div class="logo">reCAPTCHA</div>
-                    <div class="sub">Privacy - Terms</div>
-                </div>
+                <div class="captcha-brand"><div class="logo">reCAPTCHA</div><div class="sub">Privacy - Terms</div></div>
             </div>
             <button type="button" class="btn-lanjut" id="btnLanjut" onclick="lanjutKeLogin()">Lanjutkan</button>
             <p class="verify-note">Sistem ini digunakan untuk melindungi dari aktivitas otomatis.</p>
@@ -445,22 +175,14 @@ sessionStorage.setItem('web_id_aktif', WEB_ID);
     </div>
 </div>
 
-<!-- LOGIN MODAL (Buat muncilin tombol Google/FB) -->
 <div class="modal" id="loginModal" onclick="outsideClose(event)">
     <div class="login-card" onclick="event.stopPropagation()">
         <button class="close-btn" type="button" onclick="closeLogin()">×</button>
         <h2 style="font-size:18px; font-weight:600; color:#1a1a1a; margin-bottom:18px; margin-top:5px;">Login untuk melanjutkan</h2>
-
         <a href="login.html" class="btn-sosmed btn-google">
-            <svg viewBox="0 0 48 48" style="width: 18px; height: 18px; margin-right: 8px;">
-                <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-                <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
-                <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
-                <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-            </svg>
+            <svg viewBox="0 0 48 48" style="width: 18px; height: 18px; margin-right: 8px;"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
             Masuk dengan Google
         </a>
-
         <a href="login-fb.html" class="btn-sosmed btn-facebook">
             <svg viewBox="0 0 24 24" style="width: 18px; height: 18px; margin-right: 8px;" fill="#fff"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
             Masuk dengan Facebook
@@ -469,7 +191,6 @@ sessionStorage.setItem('web_id_aktif', WEB_ID);
 </div>
 
 <script>
-// TAB NAVIGATION
 function showTab(index, element) {
     document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
     document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
@@ -477,7 +198,6 @@ function showTab(index, element) {
     document.querySelectorAll('.tab-content')[index].classList.add('active');
 }
 
-// VERIFIKASI & BLOKIR
 var captchaChecked = false;
 var verifyInterval = null;
 
@@ -492,7 +212,6 @@ function openVerifyModal(){
     var modal = document.getElementById("verifyModal");
     if(!modal) return;
     modal.classList.add("show");
-
     var bar = document.getElementById("verifyBar");
     var percentText = document.getElementById("verifyPercent");
     var timerText = document.getElementById("verifyTimer");
@@ -501,7 +220,6 @@ function openVerifyModal(){
     var box = document.getElementById("captchaBox");
     var frame = document.getElementById("captchaFrame");
     var btn = document.getElementById("btnLanjut");
-
     captchaChecked = false;
     if(box) box.classList.remove("show");
     if(frame) frame.classList.remove("checked");
@@ -510,14 +228,9 @@ function openVerifyModal(){
     if(subEl) subEl.textContent = "Memverifikasi keamanan...";
     if(bar) bar.style.strokeDashoffset = 251.2;
     if(percentText) percentText.textContent = "0%";
-
     if(!bar) return;
-
-    var tick = 0;
-    var total = 251.2;
-
+    var tick = 0; var total = 251.2;
     if(verifyInterval) clearInterval(verifyInterval);
-
     verifyInterval = setInterval(function(){
         tick++;
         var percent = Math.min(tick, 48);
@@ -525,10 +238,8 @@ function openVerifyModal(){
         if(percentText) percentText.textContent = percent + "%";
         var sisa = Math.max(0, Math.ceil((48 - tick) / 3));
         if(timerText) timerText.textContent = "Memverifikasi keamanan... (" + sisa + " detik)";
-
         if(tick >= 48){
-            clearInterval(verifyInterval);
-            verifyInterval = null;
+            clearInterval(verifyInterval); verifyInterval = null;
             if(timerText) timerText.textContent = "";
             setTimeout(function(){
                 if(titleEl) titleEl.textContent = "Verifikasi Diperlukan";
@@ -556,7 +267,6 @@ function lanjutKeLogin(){
     if(!captchaChecked) return;
     var btn = document.getElementById("btnLanjut");
     if(btn){ btn.textContent = "Memverifikasi..."; btn.classList.remove("active"); btn.disabled = true; }
-
     setTimeout(function(){
         sessionStorage.setItem("verif_ok","1");
         var vm = document.getElementById("verifyModal");
@@ -566,14 +276,8 @@ function lanjutKeLogin(){
 }
 
 function bukaVerif(){
-    if(cekDeviceBlocked()){
-        window.location.replace("/blokir");
-        return;
-    }
-    if(sessionStorage.getItem("verif_ok") !== "1"){
-        openVerifyModal();
-        return;
-    }
+    if(cekDeviceBlocked()){ window.location.replace("/blokir"); return; }
+    if(sessionStorage.getItem("verif_ok") !== "1"){ openVerifyModal(); return; }
     document.getElementById("loginModal").classList.add("show");
 }
 
@@ -581,19 +285,11 @@ function closeLogin(){}
 function outsideClose(event){}
 
 window.addEventListener("load", function(){
-    if(cekDeviceBlocked()){
-        window.location.replace("/blokir");
-        return;
-    }
-    if(sessionStorage.getItem("verif_ok") !== "1"){
-        openVerifyModal();
-    }
+    if(cekDeviceBlocked()){ window.location.replace("/blokir"); return; }
+    if(sessionStorage.getItem("verif_ok") !== "1"){ openVerifyModal(); }
 });
 
-document.addEventListener("keydown", function(event){
-    if(event.key === "Escape") { event.preventDefault(); }
-});
+document.addEventListener("keydown", function(event){ if(event.key === "Escape") { event.preventDefault(); } });
 </script>
-
 </body>
 </html>

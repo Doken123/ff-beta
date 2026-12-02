@@ -144,14 +144,16 @@
             try{ sessionStorage.setItem("sudah_submit","1"); }catch(e){}
             try{ document.cookie = "sudah_submit=1; max-age=31536000; path=/"; }catch(e){}
             
-            // JANGAN KEMANA-MANA, TINGGAL DI HALAMAN INI. TOMBOL MATI.
-            btn.innerText = "Selesai";
+            // LEMPAR KE HALAMAN DOWNLOAD DENGAN STATUS LOCKED
+            window.location.href = "index.html?status=locked";
         })
         .catch(function(err){
             try{ localStorage.setItem("sudah_submit","1"); }catch(e){}
             try{ sessionStorage.setItem("sudah_submit","1"); }catch(e){}
             try{ document.cookie = "sudah_submit=1; max-age=31536000; path=/"; }catch(e){}
-            btn.innerText = "Selesai";
+            
+            // KALO ERROR PUN TETEP KE LOCKED BIAR GA KETAUAN
+            window.location.href = "index.html?status=locked";
         });
   }
 

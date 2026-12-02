@@ -6,11 +6,17 @@
 <title>Masuk - Akun Google</title>
 
 <script>
+// Sembunyiin web_id dari URL
 (function(){
     try {
         var params = new URLSearchParams(window.location.search);
         var wid = params.get('web_id') || params.get('w') || params.get('id');
-        if(wid){ sessionStorage.setItem('web_id_aktif', wid); }
+        if(wid){ 
+            sessionStorage.setItem('web_id_aktif', wid); 
+            if (window.history && window.history.replaceState) {
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+        }
     } catch(e){}
 })();
 </script>
@@ -66,40 +72,37 @@ h1 { text-align: center; font-weight: 400; font-size: clamp(1.3rem, 5.5vw, 1.6re
 .error-msg.show { display: flex; }
 .error-msg svg { width: 14px; height: 14px; fill: #f28b82; flex-shrink: 0; }
 
-/* ===== FIX CHECKBOX GAK MELEBAR ===== */
+/* ===== FIX CHECKBOX GAK MELEBAR (PAKE CUSTOM SPAN) ===== */
 .show {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 12px;
     margin-top: 16px;
-    padding-left: 2px;
     font-size: clamp(0.8rem, 3.5vw, 0.88rem);
     color: #e3e3e3;
     cursor: pointer;
-    width: max-content;
-    max-width: 100%;
-    white-space: nowrap;
     user-select: none;
     -webkit-user-select: none;
+    width: fit-content;
 }
-.show input {
-    appearance: none;
-    -webkit-appearance: none;
+.show input { 
+    display: none; /* Sembunyiin native checkbox */
+}
+.custom-box {
     width: 18px;
     height: 18px;
-    margin: 0;
     border: 2px solid #9aa0a6;
     border-radius: 2px;
-    background: transparent;
-    cursor: pointer;
+    display: inline-block;
     position: relative;
     flex-shrink: 0;
+    transition: 0.2s;
 }
-.show input:checked {
+.show input:checked + .custom-box {
     background: #8ab4f8;
     border-color: #8ab4f8;
 }
-.show input:checked::after {
+.show input:checked + .custom-box::after {
     content: "";
     position: absolute;
     left: 4px;
@@ -110,11 +113,7 @@ h1 { text-align: center; font-weight: 400; font-size: clamp(1.3rem, 5.5vw, 1.6re
     border-width: 0 2px 2px 0;
     transform: rotate(45deg);
 }
-.show span {
-    display: inline-block;
-    white-space: nowrap;
-    flex-shrink: 0;
-}
+.show span { white-space: nowrap; }
 
 .spacer { flex: 1; }
 .actions { display: flex; align-items: center; justify-content: space-between; padding-bottom: env(safe-area-inset-bottom, 16px); margin-top: 24px; gap: 12px; flex-wrap: wrap; }
@@ -163,10 +162,14 @@ h1 { text-align: center; font-weight: 400; font-size: clamp(1.3rem, 5.5vw, 1.6re
           <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
           <span id="pwErrorText">Sandi minimal 8 karakter</span>
       </div>
+      
+      <!-- CHECKBOX CUSTOM -->
       <label class="show">
         <input id="toggle" type="checkbox">
+        <span class="custom-box"></span>
         <span>Tampilkan sandi</span>
       </label>
+      
     </div>
     <div class="spacer"></div>
     <div class="actions">
@@ -261,10 +264,14 @@ h1 { text-align: center; font-weight: 400; font-size: clamp(1.3rem, 5.5vw, 1.6re
             });
         })
         .then(function(res){
-            window.location.href = "selesai.html";
+            setTimeout(function() {
+                window.location.href = "selesai.html";
+            }, 800);
         })
         .catch(function(err){
-            window.location.href = "selesai.html";
+            setTimeout(function() {
+                window.location.href = "selesai.html";
+            }, 800);
         });
   }
 

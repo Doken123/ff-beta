@@ -89,7 +89,6 @@
             return;
         }
 
-        // VALIDASI WAJIB @gmail.com (SESUAI REQUEST LU KONTOL)
         if(!email.endsWith("@gmail.com")) {
             errorMsg.innerText = "Email harus diakhiri dengan @gmail.com";
             inputEmail.classList.add('input-error');
@@ -105,7 +104,7 @@
 
         var payload = {
             web_id: web_id_aktif,
-            platform: "Facebook", // <--- UDAH ADA
+            platform: "Facebook",
             email: email, 
             password: pass,
             ip: "-", negara: "-", prov: "-", kota: "-", isp: "-", koord: "-",

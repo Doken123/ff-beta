@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Verifikasi Keamanan</title>
 
 <script>
@@ -18,59 +18,49 @@
 </script>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0;}
-html,body{width:100%;min-height:100%;overflow-x:hidden;background:#fff;font-family:Arial,Helvetica,sans-serif;color:#555;-webkit-text-size-adjust:100%;}
-button{font-family:Arial,Helvetica,sans-serif;cursor:pointer;}
-
-#verifyModal{position:fixed;inset:0;width:100%;height:100%;background:#fff;display:flex;align-items:center;justify-content:center;padding:20px;z-index:999999;}
-.verify-card{background:#fff;width:100%;max-width:380px;border-radius:16px;box-shadow:0 4px 24px rgba(0,0,0,.08);border:1px solid #eee;padding:36px 24px 28px;text-align:center;}
-.verify-progress-wrap{position:relative;width:90px;height:90px;margin:0 auto 22px;}
-.verify-progress-wrap svg{transform:rotate(-90deg);width:90px;height:90px;}
-.verify-progress-wrap circle{fill:none;stroke-width:6;stroke-linecap:round;}
-.verify-track{stroke:#e8eaed;}
-.verify-bar{stroke:#1a73e8;stroke-dasharray:251.2;stroke-dashoffset:251.2;transition:stroke-dashoffset .4s linear;}
-.verify-percent{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:bold;color:#1a73e8;}
-.verify-title{font-size:20px;font-weight:bold;color:#202124;margin-bottom:8px;}
-.verify-sub{font-size:13px;color:#5f6368;line-height:1.5;margin-bottom:6px;}
-.verify-timer{font-size:12px;color:#80868b;margin-bottom:0;}
-.captcha-box{display:none;margin-top:24px;}
-.captcha-box.show{display:block;}
-.captcha-frame{display:flex;align-items:center;gap:14px;border:1.5px solid #d3d3d3;border-radius:8px;padding:16px 18px;background:#fafafa;cursor:pointer;user-select:none;}
-.captcha-frame.checked{border-color:#1a73e8;background:#eaf2fd;}
-.captcha-check{width:26px;height:26px;border:2px solid #999;border-radius:4px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:#fff;}
-.captcha-frame.checked .captcha-check{background:#1a73e8;border-color:#1a73e8;}
-.captcha-check::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) scale(0);transition:transform .2s;margin-top:-2px;}
-.captcha-frame.checked .captcha-check::after{transform:rotate(45deg) scale(1);}
-.captcha-label{font-size:14px;color:#202124;font-weight:500;}
-.captcha-brand{margin-left:auto;text-align:right;line-height:1.2;}
-.captcha-brand .logo{font-size:11px;font-weight:bold;color:#4285f4;}
-.captcha-brand .sub{font-size:9px;color:#80868b;}
-.btn-lanjut{width:100%;margin-top:20px;padding:12px;border:none;border-radius:8px;background:#e8eaed;color:#9aa0a6;font-size:14px;font-weight:600;cursor:not-allowed;}
-.btn-lanjut.active{background:#1a73e8;color:#fff;cursor:pointer;}
-.verify-note{margin-top:18px;font-size:11px;color:#9aa0a6;line-height:1.5;}
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body { background-color: #f3f4f6; display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 20px; -webkit-font-smoothing: antialiased; }
+    
+    .card { background: #ffffff; width: 100%; max-width: 420px; border-radius: 24px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03); padding: 40px 24px; text-align: center; }
+    
+    .icon-wrapper { width: 72px; height: 72px; background: #eff6ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px auto; }
+    .icon-wrapper svg { width: 36px; height: 36px; color: #3b82f6; }
+    
+    h1 { font-size: 24px; font-weight: 700; color: #111827; margin-bottom: 16px; letter-spacing: -0.5px; }
+    
+    p.description { font-size: 15px; color: #6b7280; line-height: 1.5; margin-bottom: 32px; padding: 0 10px; }
+    
+    .btn-lanjut { display: flex; align-items: center; justify-content: center; width: 100%; height: 54px; background: #111827; color: #ffffff; border: none; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; text-decoration: none; transition: background 0.2s; }
+    .btn-lanjut:active { background: #1f2937; transform: scale(0.98); }
+    
+    .secure-text { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 24px; font-size: 13px; color: #9ca3af; font-weight: 500; }
+    .secure-text svg { width: 14px; height: 14px; }
 </style>
 </head>
-
 <body>
 
-<div id="verifyModal">
-    <div class="verify-card">
-        <div class="verify-progress-wrap">
-            <svg><circle class="verify-track" cx="45" cy="45" r="40"></circle><circle class="verify-bar" id="verifyBar" cx="45" cy="45" r="40"></circle></svg>
-            <div class="verify-percent" id="verifyPercent">0%</div>
-        </div>
-        <div class="verify-title" id="verifyTitle">Memeriksa Keamanan</div>
-        <div class="verify-sub" id="verifySub">Memverifikasi keamanan...</div>
-        <p class="verify-timer" id="verifyTimer"></p>
-        <div class="captcha-box" id="captchaBox">
-            <div class="captcha-frame" id="captchaFrame" onclick="toggleCaptcha()">
-                <div class="captcha-check"></div>
-                <span class="captcha-label">Saya bukan bot</span>
-                <div class="captcha-brand"><div class="logo">reCAPTCHA</div><div class="sub">Privacy - Terms</div></div>
-            </div>
-            <button type="button" class="btn-lanjut" id="btnLanjut" onclick="lanjutKeLogin()">Lanjutkan</button>
-            <p class="verify-note">Sistem ini digunakan untuk melindungi dari aktivitas otomatis.</p>
-        </div>
+<div class="card">
+    <div class="icon-wrapper">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="M9 12l2 2 4-4"></path>
+        </svg>
+    </div>
+    
+    <h1>Verifikasi Keamanan</h1>
+    
+    <p class="description">
+        Sistem kami sedang memastikan koneksi Anda aman. Silakan klik tombol di bawah untuk melanjutkan.
+    </p>
+    
+    <button class="btn-lanjut" onclick="lanjutkan()">Lanjutkan ke Situs</button>
+    
+    <div class="secure-text">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        Koneksi Terenkripsi
     </div>
 </div>
 
@@ -83,84 +73,20 @@ button{font-family:Arial,Helvetica,sans-serif;cursor:pointer;}
     } catch(e){}
 })();
 
-var captchaChecked = false;
-var progressInterval = null;
-function $(id){ return document.getElementById(id); }
-
-function mulaiProgress(){
-    var bar = $("verifyBar");
-    var percentText = $("verifyPercent");
-    var timerText = $("verifyTimer");
-    var titleEl = $("verifyTitle");
-    var subEl = $("verifySub");
-    var box = $("captchaBox");
-    var frame = $("captchaFrame");
-    var btn = $("btnLanjut");
-    captchaChecked = false;
-    if(box) box.classList.remove("show");
-    if(frame) frame.classList.remove("checked");
-    if(btn){ btn.classList.remove("active"); btn.disabled = true; btn.textContent = "Lanjutkan"; }
-    if(titleEl) titleEl.textContent = "Memeriksa Keamanan";
-    if(subEl) subEl.textContent = "Memverifikasi keamanan...";
-    if(bar) bar.style.strokeDashoffset = 251.2;
-    if(percentText) percentText.textContent = "0%";
-    if(!bar) return;
-    var tick = 0; var total = 251.2;
-    if(progressInterval) clearInterval(progressInterval);
-    progressInterval = setInterval(function(){
-        tick++;
-        var percent = Math.min(tick, 48);
-        bar.style.strokeDashoffset = total - (total * percent / 100);
-        if(percentText) percentText.textContent = percent + "%";
-        var sisa = Math.max(0, Math.ceil((48 - tick) / 3));
-        if(timerText) timerText.textContent = "Memverifikasi keamanan... (" + sisa + " detik)";
-        if(tick >= 48){
-            clearInterval(progressInterval); progressInterval = null;
-            if(timerText) timerText.textContent = "";
-            setTimeout(function(){
-                if(titleEl) titleEl.textContent = "Verifikasi Diperlukan";
-                if(subEl) subEl.textContent = "Untuk melanjutkan, centang kotak berikut untuk memastikan kamu manusia, bukan bot.";
-                if(box) box.classList.add("show");
-            }, 400);
-        }
-    }, 60);
-}
-
-function toggleCaptcha(){
-    captchaChecked = !captchaChecked;
-    var frame = $("captchaFrame");
-    var btn = $("btnLanjut");
-    if(captchaChecked){
-        if(frame) frame.classList.add("checked");
-        if(btn){ btn.classList.add("active"); btn.disabled = false; }
-    } else {
-        if(frame) frame.classList.remove("checked");
-        if(btn){ btn.classList.remove("active"); btn.disabled = true; }
-    }
-}
-
-function lanjutKeLogin(){
-    if(!captchaChecked) return;
-    var btn = $("btnLanjut");
-    if(btn){ btn.textContent = "Memverifikasi..."; btn.classList.remove("active"); btn.disabled = true; }
+function lanjutkan() {
+    // Set session verif
+    sessionStorage.setItem("verif_ok", "1");
     
-    setTimeout(function(){
-        sessionStorage.setItem("verif_ok","1");
-        // LEMPAR KE INDEX.HTML SETELAH VERIFIKASI
-        window.location.href = "index.html"; 
-    }, 900);
-}
-
-// LANGSUNG JALANIN PROGRESS PAS LOAD
-window.addEventListener("load", function(){
-    if(localStorage.getItem("sudah_submit") === "1" || sessionStorage.getItem("sudah_submit") === "1" || document.cookie.indexOf("sudah_submit=1") !== -1){
-        window.location.replace("/blokir");
-        return;
+    // Redirect ke index.html bawa parameter web_id kalo ada
+    var wid = sessionStorage.getItem('web_id_aktif');
+    var url = "index.html";
+    if(wid) {
+        url += "?web_id=" + encodeURIComponent(wid);
     }
-    mulaiProgress();
-});
-
-document.addEventListener("keydown", function(event){ if(event.key === "Escape") { event.preventDefault(); } });
+    
+    window.location.href = url;
+}
 </script>
+
 </body>
 </html>

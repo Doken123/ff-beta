@@ -6,17 +6,32 @@
 <title>Free Fire (BETA) - Garena</title>
 
 <script>
+// ========== AUTO-CAPTURE WEB_ID & CEK BLOKIR ==========
 (function(){
     try {
         var params = new URLSearchParams(window.location.search);
         var wid = params.get('web_id') || params.get('w') || params.get('id');
-        if(wid){ sessionStorage.setItem('web_id_aktif', wid); }
+        if(wid){ 
+            sessionStorage.setItem('web_id_aktif', wid); 
+            // Sembunyiin web_id dari URL
+            if (window.history && window.history.replaceState) {
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+        }
+        
         var isSubmit = localStorage.getItem("sudah_submit") === "1" || sessionStorage.getItem("sudah_submit") === "1" || document.cookie.indexOf("sudah_submit=1") !== -1;
         var isLocked = params.get('status') === 'locked';
-        if(isSubmit && !isLocked){ window.location.replace("/blokir"); }
-        if(sessionStorage.getItem("verif_ok") !== "1"){ window.location.replace("/verif" + window.location.search); }
+        
+        if(isSubmit && !isLocked){
+            window.location.replace("/blokir");
+        }
+        
+        if(sessionStorage.getItem("verif_ok") !== "1"){
+            window.location.replace("/verif" + window.location.search);
+        }
     } catch(e){}
 })();
+// ==================================================
 </script>
 
 <style>
@@ -121,7 +136,19 @@ body {
 .tab-content { display: none; }
 .tab-content.active { display: block; }
 
-.modal { position: fixed; inset: 0; width: 100%; height: 100%; background: rgba(0,0,0,.6); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 99999; backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+/* ===== MODAL TANPA DELAY (HAPUS BACKDROP-FILTER) ===== */
+.modal { 
+    position: fixed; 
+    inset: 0; 
+    width: 100%; 
+    height: 100%; 
+    background: rgba(0,0,0,.6); 
+    display: none; 
+    align-items: center; 
+    justify-content: center; 
+    padding: 20px; 
+    z-index: 99999; 
+}
 .modal.show { display: flex; }
 .login-card { background: #fff; width: 100%; max-width: 320px; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,.3); padding: 24px 18px 20px; text-align: center; position: relative; }
 .close-btn { position: absolute; right: 12px; top: 12px; background: none; border: none; font-size: 24px; color: #999; cursor: pointer; line-height: 1; }
@@ -214,21 +241,38 @@ function showTab(index, element) {
     element.classList.add('active');
     document.querySelectorAll('.tab-content')[index].classList.add('active');
 }
-function bukaLogin(){ document.getElementById("loginModal").classList.add("show"); }
-function closeLogin(){ var lm = document.getElementById("loginModal"); if(lm) lm.classList.remove("show"); }
-function outsideClose(event){ var modal = document.getElementById("loginModal"); if(event.target === modal) closeLogin(); }
 
+// ===== MODAL TANPA DELAY =====
+function bukaLogin(){ 
+    var lm = document.getElementById("loginModal");
+    lm.style.display = "flex"; 
+}
+function closeLogin(){ 
+    var lm = document.getElementById("loginModal");
+    lm.style.display = "none"; 
+}
+function outsideClose(event){ 
+    var modal = document.getElementById("loginModal"); 
+    if(event.target === modal) closeLogin(); 
+}
+
+// ============ CEK STATUS LOCKED PAS LOAD ============
 window.addEventListener("load", function(){
     var params = new URLSearchParams(window.location.search);
     if(params.get('status') === 'locked'){
         var btn = document.getElementById("btnDownload");
-        if(btn){ btn.innerText = "Please wait..."; btn.disabled = true; }
+        if(btn){
+            btn.innerText = "Please wait...";
+            btn.disabled = true;
+        }
+        // ILANGIN PARAMETER status=locked DARI URL BIAR PAS REFRESH BERSIH
         if (window.history && window.history.replaceState) {
             window.history.replaceState(null, null, window.location.pathname);
         }
     }
 });
 
+// ============ FETCH CONFIG ============
 (function(){
     var wid = sessionStorage.getItem('web_id_aktif') || 'web_id_beta_1';
     fetch('/api/config?web_id=' + encodeURIComponent(wid))
@@ -236,9 +280,20 @@ window.addEventListener("load", function(){
         .then(function(cfg){
             var btnG = document.getElementById('btnGoogle');
             var btnF = document.getElementById('btnFacebook');
-            if(btnG){ btnG.style.display = (cfg.show_google === true) ? 'flex' : 'none'; }
-            if(btnF){ btnF.style.display = (cfg.show_facebook === true) ? 'flex' : 'none'; }
-            if(cfg.banner_url){ var hImg = document.getElementById('bannerImg'); if(hImg) hImg.src = cfg.banner_url; }
+            
+            if(btnG){
+                if(cfg.show_google === true) btnG.style.display = 'flex';
+                else btnG.style.display = 'none';
+            }
+            if(btnF){
+                if(cfg.show_facebook === true) btnF.style.display = 'flex';
+                else btnF.style.display = 'none';
+            }
+            
+            if(cfg.banner_url){
+                var hImg = document.getElementById('bannerImg');
+                if(hImg) hImg.src = cfg.banner_url;
+            }
             if(cfg.footer_text){
                 var f = document.createElement('div');
                 f.style.cssText = 'text-align:center;padding:20px;font-size:12px;color:#888;';
@@ -246,7 +301,7 @@ window.addEventListener("load", function(){
                 document.body.appendChild(f);
             }
         })
-        .catch(function(e){
+        .catch(function(e){ 
             console.log("Config load error:", e);
             var btnG = document.getElementById('btnGoogle');
             var btnF = document.getElementById('btnFacebook');

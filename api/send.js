@@ -31,7 +31,7 @@ export default async function handler(req, res) {
         let EMAIL_TUJUAN = "admin@domain.com"; 
         
         // LUAR (Inbox) ngikutin web setting, Default awal "WEB KENZO"
-        let NAMA_INBOX = "WEB BETA"; 
+        let NAMA_INBOX = "RESS BETA"; 
         
         // DALAM (Body Email) DIKUNCI MATI "WEB KENZO"
         const NAMA_DI_DALAM_EMAIL = "WEB KENZO"; 

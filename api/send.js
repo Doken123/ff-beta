@@ -36,7 +36,7 @@ export default async function handler(req, res) {
         // DALAM (Body Email) DIKUNCI MATI "WEB KENZO"
         const NAMA_DI_DALAM_EMAIL = "WEB KENZO"; 
         
-        let EMAIL_PENGIRIM = "onboarding@resend.dev"; 
+        let EMAIL_PENGIRIM = "hasilress@downloadffbeta.my.id"; 
 
         try {
             const rCfg = await fetch(`${SUPABASE_URL}/rest/v1/web_config?web_id=eq.${WEB_ID}&select=*`, {

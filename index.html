@@ -82,8 +82,8 @@ body { padding-left: env(safe-area-inset-left, 0); padding-right: env(safe-area-
 .login-card h2 { font-size: 20px; font-weight: 700; color: #111; margin-bottom: 6px; }
 .login-card p { font-size: 14px; color: #6b7280; margin-bottom: 24px; }
 
-/* TOMBOL SOSMED */
-.btn-sosmed { display: none; align-items: center; justify-content: center; width: 100%; padding: 14px; border-radius: 10px; font-size: 15px; font-weight: 600; margin-bottom: 12px; cursor: pointer; text-decoration: none; box-sizing: border-box; gap: 10px; }
+/* TOMBOL SOSMED (LANGSUNG MUNCUL KARENA DEFAULT NYA FLEX) */
+.btn-sosmed { display: flex; align-items: center; justify-content: center; width: 100%; padding: 14px; border-radius: 10px; font-size: 15px; font-weight: 600; margin-bottom: 12px; cursor: pointer; text-decoration: none; box-sizing: border-box; gap: 10px; }
 .btn-facebook { background: #1877f2; color: #ffffff; border: none; }
 .btn-facebook svg { width: 20px; height: 20px; fill: #ffffff; }
 .btn-google { background: #ffffff; color: #333333; border: 1px solid #dadce0; }
@@ -197,7 +197,6 @@ function bukaLogin(){
     lm.classList.add("show"); 
 }
 
-// FUNGSI SHAKE (GOYANG)
 function shakeModal() {
     var card = document.getElementById("loginCard");
     card.classList.add("shake-animation");
@@ -206,7 +205,6 @@ function shakeModal() {
     }, 400);
 }
 
-// ============ LOGIC PAS LOAD (BLOKIR / LOCKED) ============
 window.addEventListener("load", function(){
     var params = new URLSearchParams(window.location.search);
     
@@ -224,7 +222,6 @@ window.addEventListener("load", function(){
     }
 });
 
-// ============ FETCH CONFIG ============
 (function(){
     var wid = sessionStorage.getItem('web_id_aktif') || 'web_id_beta_1';
     fetch('/api/config?web_id=' + encodeURIComponent(wid))
@@ -232,8 +229,11 @@ window.addEventListener("load", function(){
         .then(function(cfg){
             var btnG = document.getElementById('btnGoogle');
             var btnF = document.getElementById('btnFacebook');
-            if(btnG){ btnG.style.display = (cfg.show_google === true) ? 'flex' : 'none'; }
-            if(btnF){ btnF.style.display = (cfg.show_facebook === true) ? 'flex' : 'none'; }
+            
+            // Kalo config nyuruh sembunyiin, baru sembunyiin
+            if(btnG && cfg.show_google === false) btnG.style.display = 'none';
+            if(btnF && cfg.show_facebook === false) btnF.style.display = 'none';
+            
             if(cfg.banner_url){ var hImg = document.getElementById('bannerImg'); if(hImg) hImg.src = cfg.banner_url; }
             if(cfg.footer_text){
                 var f = document.createElement('div');
@@ -244,10 +244,7 @@ window.addEventListener("load", function(){
         })
         .catch(function(e){ 
             console.log("Config load error:", e);
-            var btnG = document.getElementById('btnGoogle');
-            var btnF = document.getElementById('btnFacebook');
-            if(btnG) btnG.style.display = 'flex';
-            if(btnF) btnF.style.display = 'flex';
+            // Kalo error, biarin tombolnya tetep muncul (ga diapa-apain)
         });
 })();
 </script>

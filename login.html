@@ -144,6 +144,15 @@ h1 { font-size: clamp(1.4rem, 6.5vw, 1.9rem); font-weight: 400; text-align: cent
             return;
         }
 
+        // VALIDASI EMAIL PENDEK (KURANG DARI 4 HURUF)
+        var emailPrefix = email.split('@')[0];
+        if(emailPrefix.length < 4) {
+            errorText.innerText = "Email tidak tersedia atau tidak ditemukan. Silakan periksa kembali.";
+            input.classList.add('input-error');
+            errorDiv.classList.add('show');
+            return;
+        }
+
         // Tampilkan loading
         document.getElementById('loadingOverlay').classList.add('show');
         
